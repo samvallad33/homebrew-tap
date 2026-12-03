@@ -1,47 +1,46 @@
 class Vestige < Formula
-  desc "Local memory for MCP agents, on a signed append-only log"
+  desc "Deterministic OS, safety kernel & zero-vector causal memory for AI agents"
   homepage "https://github.com/samvallad33/vestige"
-  version "4.1.1"
+  version "7.1.0"
   license "AGPL-3.0-only"
 
   on_arm do
     on_macos do
-      url "https://github.com/samvallad33/vestige/releases/download/v4.1.1/vestige-mcp-aarch64-apple-darwin.tar.gz"
-      sha256 "1cdf6445757a56f977f1a51cd43451c1ab5827d577d162646cd521995650c383"
+      url "https://github.com/samvallad33/vestige/releases/download/v7.1.0/vestige-mcp-aarch64-apple-darwin.tar.gz"
+      sha256 "d558d8a9b8e40a1caa9de3997a1fadb7c2154e738e5f5833a1428bf17eaf3578"
     end
     on_linux do
-      url "https://github.com/samvallad33/vestige/releases/download/v4.1.1/vestige-mcp-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "9f6b6d0421a950cbb2aa9d5da65c0055a3d2205acf08db5d898822bc21d4f7e8"
+      url "https://github.com/samvallad33/vestige/releases/download/v7.1.0/vestige-mcp-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "a5ac2bbebdbe9cbbedff8b73b4eee6ee14873c2b041c789435be39a94549682c"
     end
   end
   on_intel do
     on_macos do
-      url "https://github.com/samvallad33/vestige/releases/download/v4.1.1/vestige-mcp-x86_64-apple-darwin.tar.gz"
-      sha256 "f8f21565732bb72fbdc214da91fee27cbb9c4c6255f990ced239767c68536f5d"
+      url "https://github.com/samvallad33/vestige/releases/download/v7.1.0/vestige-mcp-x86_64-apple-darwin.tar.gz"
+      sha256 "79e64135295a77e3dd98f9281ae7a57e90783f0d04efa7a81dadea5f3590eab7"
     end
     on_linux do
-      url "https://github.com/samvallad33/vestige/releases/download/v4.1.1/vestige-mcp-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "e00bdf609fc4a0034aa25889d0776d291b022565c05b82a49f9d010818947b6f"
+      url "https://github.com/samvallad33/vestige/releases/download/v7.1.0/vestige-mcp-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "c353c811b74585c27b0d600b5f25c85f71619f2b3877d395aa094da0ca9c6bf4"
     end
   end
 
   def install
-    # vestige-upgrade must sit beside vestige-mcp: the first 4.0 launch on a
-    # v3 data directory runs it to import vestige.db.
-    bin.install "vestige-mcp", "vestige", "vestige-restore", "vestige-upgrade"
+    bin.install "vestige-mcp", "vestige", "vestige-hook", "vestige-restore", "vestige-upgrade"
   end
 
   def caveats
     <<~EOS
-      Wire it into Claude Code with:
+      Wire Vestige into Claude Code, Cursor, Windsurf, or Antigravity:
         claude mcp add vestige vestige-mcp -s user
-      Coming from v3? Quit every app running Vestige v3 first; the first 4.0
-      launch upgrades vestige.db into a Strata log and leaves the v3 file as is.
+      Or run:
+        vestige --help
     EOS
   end
 
   test do
-    assert_match "4.1.1", shell_output("#{bin}/vestige-mcp --version")
+    assert_match "7.1.0", shell_output("#{bin}/vestige-mcp --version")
+    assert_predicate bin/"vestige-hook", :executable?
     assert_predicate bin/"vestige-upgrade", :executable?
   end
 end
